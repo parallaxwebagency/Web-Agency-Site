@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Parallax Web Agency — websites that get professional services businesses found, trusted, and chosen.">
+  <title>Parallax Web Agency | Professional Services Websites That Win</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230A0A0A'/><text x='50' y='72' font-family='monospace' font-size='62' font-weight='700' text-anchor='middle' fill='%230066FF'>P</text></svg>">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Parallax Web Agency",
+    "description": "Web design, SEO and lead generation for professional services businesses.",
+    "url": "https://parallaxweb.co.uk"
+  }
+  </script>
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS
+    ============================================================ */
+    :root {
+      --blue:        #0066FF;
+      --blue-glow:   #0066FF33;
+      --blue-dim:    #0044BB;
+      --black:       #0A0A0A;
+      --surface:     #111827;
+      --surface-2:   #1A2233;
+      --border:      #1E3A5F;
+      --white:       #FFFFFF;
+      --grey:        #9CA3AF;
+      --grey-light:  #D1D5DB;
+
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-mono:    'Space Mono', monospace;
+
+      --space-xs:  0.5rem;
+      --space-sm:  1rem;
+      --space-md:  2rem;
+      --space-lg:  4rem;
+      --space-xl:  6rem;
+      --space-2xl: 10rem;
+    }
+
+    /* ============================================================
+       RESET / BASE
+    ============================================================ */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-display);
+      background: var(--black);
+      color: var(--grey-light);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    h1, h2, h3 { font-family: var(--font-display); }
+    h2 { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 700; color: var(--white); line-height: 1.15; }
+    a { color: inherit; }
+    img, canvas, svg { display: block; max-width: 100%; }
+    button { font-family: inherit; }
+
+    /* ============================================================
+       UTILITIES
+    ============================================================ */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-md); }
+    .section   { padding: var(--space-xl) 0; }
+    .eyebrow   { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--blue); }
+    .text-blue { color: var(--blue); }
+    .hidden    { display: none; }
+
+    .btn-primary {
+      background: var(--blue); color: #fff; padding: 0.875rem 2rem; border-radius: 4px;
+      font-weight: 600; border: none; cursor: pointer; font-size: 0.95rem;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { background: var(--blue-dim); box-shadow: 0 0 24px var(--blue-glow); }
+    .btn-ghost {
+      background: transparent; color: var(--white); border: 1px solid var(--border);
+      padding: 0.875rem 2rem; border-radius: 4px; font-weight: 500; cursor: pointer; font-size: 0.95rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* Visible focus states for accessibility */
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px;
+    }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      transition: background 0.3s, backdrop-filter 0.3s, border-bottom 0.3s;
+      border-bottom: 1px solid transparent;
+    }
+    #navbar.scrolled {
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom-color: var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .nav-logo {
+      font-family: var(--font-mono); font-size: 1.25rem; font-weight: 700;
+      color: var(--white); text-decoration: none; letter-spacing: 0.1em;
+    }
+    .nav-logo span { color: var(--blue); }
+    .nav-links { display: flex; gap: var(--space-md); list-style: none; }
+    .nav-links a { color: var(--grey-light); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--blue); }
+    .hamburger { display: none; background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: block; }
+      .nav-links.open {
+        display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0;
+        background: var(--surface); padding: var(--space-md); gap: var(--space-sm);
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #hero {
+      position: relative; height: 100vh; min-height: 700px;
+      background: var(--black); overflow: hidden;
+      display: flex; align-items: center;
+    }
+    #hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    .hero-content {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl);
+      align-items: center;
+    }
+    .hero-content h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700; line-height: 1.1;
+      color: var(--white); margin: var(--space-sm) 0;
+    }
+    .hero-subtitle { font-size: 1.125rem; color: var(--grey); line-height: 1.7; max-width: 480px; }
+    .hero-ctas { display: flex; gap: var(--space-sm); margin: var(--space-md) 0; flex-wrap: wrap; }
+    .trust-strip {
+      display: flex; align-items: center; gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md); border-top: 1px solid var(--border);
+    }
+    .trust-number { display: block; font-size: 1.5rem; font-weight: 700; color: var(--blue); }
+    .trust-label  { font-size: 0.8rem; color: var(--grey); font-family: var(--font-mono); }
+    .trust-divider { width: 1px; height: 40px; background: var(--border); }
+    .scroll-hint {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      color: var(--blue); font-size: 1.5rem; z-index: 1;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+    @media (max-width: 768px) {
+      .hero-content { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+    }
+
+    /* Hero results dashboard */
+    .hero-dashboard {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 0 60px rgba(0,102,255,0.15), 0 0 120px rgba(0,102,255,0.05);
+      /* Placeholder shown until assets/results-dashboard.png is supplied */
+      background: var(--black) url("assets/results-dashboard.svg") center / cover no-repeat;
+    }
+    .hero-dashboard img {
+      display: block; width: 100%; height: 100%;
+      object-fit: cover; border-radius: 12px;
+    }
+    .badge {
+      position: absolute; background: var(--surface-2);
+      border: 1px solid var(--blue); border-radius: 6px;
+      padding: 6px 12px; font-size: 0.75rem; color: var(--white);
+      font-family: var(--font-mono); white-space: nowrap;
+      animation: float 4s ease-in-out infinite;
+    }
+    .badge-1 { bottom: -16px; left: -20px; animation-delay: 0s; }
+    .badge-2 { top: -16px;    right: -20px; animation-delay: 1.5s; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+    /* ============================================================
+       TRUST BADGES STRIP
+    ============================================================ */
+    .trust-badges-section {
+      background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: var(--space-md) 0;
+    }
+    .trust-badges-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: var(--space-sm);
+    }
+    .trust-badge {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.85rem; color: var(--grey-light); font-weight: 500;
+    }
+    .trust-badge-icon { font-size: 1.1rem; }
+    .trust-badge-sep { width: 1px; height: 20px; background: var(--border); }
+    @media (max-width: 768px) { .trust-badge-sep { display: none; } .trust-badges-inner { justify-content: center; } }
+
+    /* ============================================================
+       WHY US / COMPARISON TABLE
+    ============================================================ */
+    .section-subtitle {
+      max-width: 600px; color: var(--grey); font-size: 1.1rem;
+      line-height: 1.7; margin: var(--space-sm) 0 var(--space-lg);
+    }
+    .comparison-table-wrapper {
+      overflow-x: auto; border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .comparison-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 640px; }
+    .comparison-table th {
+      padding: 1rem 1.5rem; text-align: center;
+      background: var(--surface); color: var(--grey);
+      font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .comparison-table th.feature-col { text-align: left; color: var(--grey-light); }
+    .comparison-table th.parallax-col { background: rgba(0,102,255,0.1); color: var(--blue); }
+    .comparison-table td {
+      padding: 0.875rem 1.5rem; border-top: 1px solid var(--border);
+      text-align: center; color: var(--grey-light);
+    }
+    .comparison-table td:first-child { text-align: left; }
+    .comparison-table tr:hover td { background: var(--surface-2); }
+    .comparison-table td.highlight { background: rgba(0,102,255,0.05); color: var(--blue); font-size: 1.1rem; font-weight: 700; }
+    .comparison-table td.cross   { color: #EF4444; }
+    .comparison-table td.tick    { color: #22C55E; }
+    .comparison-table td.maybe   { color: var(--grey); }
+    .table-header-badge {
+      background: var(--blue); color: white; padding: 4px 12px;
+      border-radius: 20px; font-size: 0.8rem; font-weight: 600;
+    }
+
+    /* ============================================================
+       OUR WORK — CASE STUDY FLIP CARDS
+    ============================================================ */
+    .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); margin-top: var(--space-lg); }
+    .work-card { perspective: 1200px; cursor: pointer; min-height: 480px; }
+    .work-card-inner {
+      position: relative; width: 100%; height: 100%; min-height: 480px;
+      transition: transform 0.7s cubic-bezier(0.4,0,0.2,1); transform-style: preserve-3d;
+    }
+    .work-card.flipped .work-card-inner { transform: rotateY(180deg); }
+    .work-card-front, .work-card-back {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .work-card-back {
+      transform: rotateY(180deg);
+      padding: var(--space-md); justify-content: space-between;
+      background: linear-gradient(135deg, var(--surface) 0%, rgba(0,102,255,0.1) 100%);
+    }
+    .work-card-back blockquote {
+      font-size: 0.95rem; color: var(--grey-light); line-height: 1.7;
+      border-left: 3px solid var(--blue); padding-left: var(--space-sm);
+      font-style: italic; margin: var(--space-sm) 0;
+    }
+    .work-card-back cite { font-size: 0.8rem; color: var(--blue); font-family: var(--font-mono); font-style: normal; }
+    .work-card-info { padding: var(--space-md); border-top: 1px solid var(--border); margin-top: auto; }
+    .work-card-info h3 { color: var(--white); margin: 4px 0; }
+    .work-card-info p  { color: var(--blue); font-family: var(--font-mono); font-size: 0.8rem; margin: 0; }
+    .work-tag { display: inline-block; font-family: var(--font-mono); font-size: 0.7rem; background: rgba(0,102,255,0.15); color: var(--blue); padding: 3px 8px; border-radius: 3px; }
+    .work-flip-hint { font-size: 0.75rem; color: var(--grey); display: block; margin-top: 8px; }
+    .results-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-sm); margin-top: var(--space-sm); }
+    .result-item { text-align: center; }
+    .result-number { display: block; font-size: 1.4rem; font-weight: 700; }
+    .result-label  { font-size: 0.7rem; color: var(--grey); font-family: var(--font-mono); }
+
+    /* ===== Mini website heroes (Our Work) — three distinct layouts ===== */
+    .site-mini { flex: 1; display: flex; flex-direction: column; position: relative; color: rgba(255,255,255,0.9); overflow: hidden; }
+    .sm-title { font-weight: 700; color: #fff; line-height: 1.12; font-size: 1.05rem; margin: 2px 0; }
+    .sm-sub   { font-size: 0.66rem; line-height: 1.5; opacity: 0.82; }
+    .sm-badge { display: inline-block; font-family: var(--font-mono); font-size: 0.52rem; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 7px; border-radius: 4px; }
+    .sm-btn   { display: inline-block; font-size: 0.6rem; font-weight: 700; padding: 6px 12px; border-radius: 5px; white-space: nowrap; }
+    .sm-btn.ghost { background: transparent; border: 1px solid rgba(255,255,255,0.28); color: #fff; }
+    .sm-logo  { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 700; color: #fff; }
+    .sm-call  { font-family: var(--font-mono); font-size: 0.55rem; font-weight: 700; padding: 4px 9px; border-radius: 20px; white-space: nowrap; }
+    .sm-bar   { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; position: relative; z-index: 1; }
+
+    /* --- Layout 1 · Electrical: centered, tech, circuit-grid + bolt watermark --- */
+    .sm-electrical {
+      text-align: center;
+      background:
+        radial-gradient(75% 55% at 72% 12%, rgba(255,212,0,0.20), transparent 60%),
+        radial-gradient(120% 100% at 0% 100%, #1b1700 0%, #0a0a08 55%);
+    }
+    .sm-electrical::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.6;
+      background-image:
+        repeating-linear-gradient(90deg, rgba(255,212,0,0.05) 0 1px, transparent 1px 30px),
+        repeating-linear-gradient(0deg,  rgba(255,212,0,0.05) 0 1px, transparent 1px 30px);
+    }
+    .sm-electrical::after {
+      content: '⚡'; position: absolute; right: -4px; top: 34%; font-size: 6.5rem; line-height: 1;
+      opacity: 0.08; transform: rotate(8deg); pointer-events: none;
+    }
+    .sm-e-logo {
+      position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 12px; font-family: var(--font-mono); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.14em; color: #fff;
+    }
+    .sm-e-mark { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 5px; background: #FFD400; color: #1a1600; font-size: 0.65rem; font-weight: 800; }
+    .sm-e-body { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 2px 18px; }
+    .sm-e-body .sm-badge { background: rgba(255,212,0,0.16); color: #FFD400; }
+    .sm-e-body .sm-title { font-size: 1.15rem; }
+    .sm-e-body .sm-sub   { max-width: 230px; }
+    .sm-e-cta { background: #FFD400; color: #1a1600; box-shadow: 0 0 18px rgba(255,212,0,0.35); margin-top: 2px; }
+    .sm-e-foot {
+      position: relative; z-index: 1; display: flex; justify-content: space-between;
+      padding: 9px 14px; border-top: 1px solid rgba(255,212,0,0.18);
+      font-family: var(--font-mono); font-size: 0.57rem; color: #FFD400;
+    }
+
+    /* --- Layout 2 · Plumbing: two-column with image panel --- */
+    .sm-plumbing { background: linear-gradient(135deg, #04122e 0%, #0a2f78 100%); }
+    .sm-p-mark { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: #38B6FF; color: #00254d; font-size: 0.6rem; font-weight: 800; }
+    .sm-plumbing .sm-call { background: #38B6FF; color: #00254d; }
+    .sm-p-split { flex: 1; display: grid; grid-template-columns: 1.3fr 0.7fr; }
+    .sm-p-text { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; padding: 4px 10px 14px 12px; }
+    .sm-p-text .sm-badge { background: rgba(56,182,255,0.18); color: #9bd8ff; }
+    .sm-p-text .sm-btn.primary { background: #1E88FF; color: #fff; margin-top: auto; }
+    .sm-p-photo {
+      position: relative; margin: 2px 12px 12px 4px; border-radius: 8px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; font-size: 2.4rem;
+      background:
+        radial-gradient(circle at 50% 28%, rgba(255,255,255,0.22), transparent 62%),
+        linear-gradient(160deg, #2a9bff 0%, #0a3d8f 100%);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.14);
+    }
+    .sm-p-photo::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 42%; opacity: 0.5;
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,0.14) 0 3px, transparent 3px 9px);
+    }
+
+    /* --- Layout 3 · Roofing: full-bleed photo background, text overlaid --- */
+    .sm-roofing {
+      background:
+        linear-gradient(0deg, rgba(8,10,13,0.94) 0%, rgba(8,10,13,0.35) 48%, rgba(8,10,13,0.12) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 220' preserveAspectRatio='xMidYMax slice'%3E%3Cg fill='%23241a12'%3E%3Cpolygon points='0,220 0,150 45,118 90,150 90,220'/%3E%3Cpolygon points='75,220 75,138 140,96 205,138 205,220'/%3E%3Cpolygon points='195,220 195,158 245,128 295,158 295,220'/%3E%3Cpolygon points='285,220 285,132 345,92 400,132 400,220'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(180deg, #3a2a1c 0%, #7a5230 45%, #d6a96a 100%);
+      background-size: cover; background-position: bottom; background-repeat: no-repeat;
+    }
+    .sm-r-bar .sm-call { background: #FF7A2F; color: #1b1208; }
+    .sm-roofing .sm-logo { text-shadow: 0 1px 6px rgba(0,0,0,0.55); }
+    .sm-r-overlay {
+      position: relative; z-index: 1; flex: 1;
+      display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 7px;
+      padding: 12px 14px 16px;
+    }
+    .sm-r-overlay .sm-badge { background: rgba(255,122,47,0.9); color: #1b1208; }
+    .sm-r-overlay .sm-title { font-size: 1.18rem; text-shadow: 0 1px 8px rgba(0,0,0,0.55); }
+    .sm-r-overlay .sm-sub   { text-shadow: 0 1px 6px rgba(0,0,0,0.5); }
+    .sm-r-overlay .sm-btn.primary { background: #FF7A2F; color: #1b1208; }
+
+    @media (max-width: 900px) { .work-grid { grid-template-columns: 1fr; } }
+
+    /* ============================================================
+       TESTIMONIALS
+    ============================================================ */
+    .testimonials-section { background: var(--black); }
+    .testimonial-track-wrapper { position: relative; margin-top: var(--space-lg); overflow: hidden; padding: 0 60px; }
+    .testimonial-track { display: flex; gap: var(--space-md); transition: transform 0.5s cubic-bezier(0.4,0,0.2,1); }
+    .testimonial-card {
+      min-width: 360px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: var(--space-md);
+      flex-shrink: 0; transition: transform 0.3s, border-color 0.3s;
+    }
+    .testimonial-card:hover { transform: translateY(-4px); border-color: var(--blue); }
+    .stars { color: #FFB800; font-size: 1.2rem; margin-bottom: var(--space-sm); letter-spacing: 2px; }
+    .testimonial-card p { color: var(--grey-light); line-height: 1.7; font-style: italic; margin-bottom: var(--space-md); }
+    .reviewer { display: flex; align-items: center; gap: var(--space-sm); }
+    .reviewer-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), #0044BB);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 700; color: white; flex-shrink: 0;
+    }
+    .reviewer strong { display: block; color: var(--white); font-size: 0.9rem; }
+    .reviewer span   { display: block; color: var(--grey); font-size: 0.75rem; font-family: var(--font-mono); }
+    .t-arrow {
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--white); width: 44px; height: 44px; border-radius: 50%;
+      font-size: 1.5rem; cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+      display: flex; align-items: center; justify-content: center;
+      position: absolute; z-index: 2; top: 50%; transform: translateY(-50%);
+    }
+    .t-arrow.left  { left: 0; }
+    .t-arrow.right { right: 0; }
+    .t-arrow:hover { background: var(--blue); border-color: var(--blue); }
+    .t-dots { display: flex; justify-content: center; gap: 8px; margin-top: var(--space-md); }
+    .t-dot  { width: 8px; height: 8px; border-radius: 50%; background: var(--border); cursor: pointer; transition: background 0.2s; border: none; padding: 0; }
+    .t-dot.active { background: var(--blue); }
+    @media (max-width: 768px) {
+      .testimonial-card { min-width: calc(100vw - 80px); }
+      .testimonial-track-wrapper { padding: 0 8px; }
+      .t-arrow { display: none; }
+    }
+
+    /* ============================================================
+       PROCESS
+    ============================================================ */
+    .process-steps {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-md); position: relative; margin-top: var(--space-lg);
+    }
+    .process-step {
+      background: var(--black); border: 1px solid var(--border);
+      border-radius: 12px; padding: var(--space-md);
+      position: relative; transition: border-color 0.3s, transform 0.3s;
+    }
+    .process-step:hover { border-color: var(--blue); transform: translateY(-4px); }
+    .step-connector {
+      position: absolute; top: 50%; right: calc(-1 * var(--space-md) / 2 - 1px);
+      width: var(--space-md); height: 2px;
+      background: linear-gradient(90deg, var(--border), var(--blue));
+      transform: translateY(-50%); z-index: 1;
+    }
+    .process-step:last-child .step-connector { display: none; }
+    .step-number { font-family: var(--font-mono); font-size: 0.7rem; color: var(--blue); margin-bottom: var(--space-sm); opacity: 0.6; }
+    .step-icon { font-size: 2rem; margin-bottom: var(--space-sm); }
+    .process-step h3 { color: var(--white); margin-bottom: var(--space-sm); font-size: 1.1rem; }
+    .process-step p  { color: var(--grey); font-size: 0.875rem; line-height: 1.7; margin-bottom: var(--space-sm); }
+    .step-details { list-style: none; padding: 0; }
+    .step-details li { font-size: 0.8rem; color: var(--grey-light); padding: 4px 0; padding-left: 16px; position: relative; }
+    .step-details li::before { content: '→'; position: absolute; left: 0; color: var(--blue); }
+    @media (max-width: 900px) {
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .step-connector { display: none; }
+    }
+    @media (max-width: 600px) { .process-steps { grid-template-columns: 1fr; } }
+
+    /* ============================================================
+       VALUE HOOK
+    ============================================================ */
+    .value-hook-section { background: rgba(0,102,255,0.07); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: var(--space-lg) 0; }
+    .value-hook-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); flex-wrap: wrap; }
+    .value-hook-inner h3 { color: var(--white); margin-bottom: 8px; font-size: 1.2rem; }
+    .value-hook-inner p  { color: var(--grey); font-size: 0.95rem; max-width: 500px; }
+
+    /* ============================================================
+       CONTACT FORM WIZARD
+    ============================================================ */
+    .form-wizard {
+      max-width: 700px; margin: var(--space-lg) auto 0;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: var(--space-lg); position: relative;
+    }
+    .step-indicator { display: flex; align-items: center; margin-bottom: var(--space-lg); }
+    .step-pip { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .step-pip span {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--surface-2); border: 2px solid var(--border);
+      color: var(--grey); font-weight: 600; font-size: 0.875rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.3s;
+    }
+    .step-pip.active span, .step-pip.done span { background: var(--blue); border-color: var(--blue); color: white; }
+    .step-pip label { font-size: 0.7rem; color: var(--grey); font-family: var(--font-mono); white-space: nowrap; }
+    .step-pip.active label { color: var(--blue); }
+    .step-pip-line { flex: 1; height: 2px; background: var(--border); margin: 0 var(--space-sm); margin-bottom: 20px; transition: background 0.3s; }
+    .step-pip-line.active { background: var(--blue); }
+
+    .form-step { display: none; }
+    .form-step.active { display: block; }
+    .form-step h3 { color: var(--white); font-size: 1.25rem; margin-bottom: 6px; }
+    .step-subtitle { color: var(--grey); font-size: 0.9rem; margin-bottom: var(--space-md); }
+
+    .industry-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-sm); }
+    .industry-btn {
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--grey-light); padding: var(--space-sm);
+      border-radius: 8px; cursor: pointer; text-align: left;
+      font-size: 0.9rem; transition: all 0.2s;
+    }
+    .industry-btn:hover, .industry-btn.selected { background: rgba(0,102,255,0.1); border-color: var(--blue); color: var(--white); }
+
+    .team-size-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-sm); }
+    .size-btn {
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--grey-light); padding: var(--space-sm) 8px;
+      border-radius: 8px; cursor: pointer; text-align: center;
+      font-size: 1rem; font-weight: 700; transition: all 0.2s;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .size-btn span { font-size: 0.65rem; font-weight: 400; color: var(--grey); font-family: var(--font-mono); }
+    .size-btn:hover, .size-btn.selected { background: rgba(0,102,255,0.1); border-color: var(--blue); color: var(--white); }
+    .size-btn.selected span { color: var(--blue); }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm); }
+    .form-group { margin-bottom: var(--space-sm); }
+    .form-group label { display: block; font-size: 0.85rem; color: var(--grey-light); margin-bottom: 6px; font-family: var(--font-mono); }
+    .form-group input, .form-group textarea {
+      width: 100%; background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--white); border-radius: 6px; padding: 0.75rem 1rem;
+      font-size: 0.9rem; font-family: inherit; box-sizing: border-box;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,102,255,0.1);
+    }
+    .form-group textarea { resize: vertical; }
+
+    .form-nav { display: flex; justify-content: space-between; align-items: center; margin-top: var(--space-md); }
+    .form-error { color: #EF4444; font-size: 0.8rem; margin-top: 8px; }
+    .form-error.hidden { display: none; }
+
+    .success-screen { text-align: center; padding: var(--space-lg) 0; }
+    .success-icon {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: rgba(0,102,255,0.15); border: 2px solid var(--blue);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; color: var(--blue); margin: 0 auto var(--space-md);
+    }
+    .success-screen h3 { color: var(--white); font-size: 1.5rem; }
+    .success-screen p  { color: var(--grey); }
+    .success-meta { font-family: var(--font-mono); font-size: 0.8rem; color: var(--blue); margin-top: var(--space-sm); }
+
+    @media (max-width: 600px) {
+      .industry-grid  { grid-template-columns: 1fr; }
+      .team-size-grid { grid-template-columns: repeat(3, 1fr); }
+      .form-row { grid-template-columns: 1fr; }
+      .form-wizard { padding: var(--space-md); }
+      .step-pip label { display: none; }
+      .contact-alt .btn-ghost { width: 100%; justify-content: center; }
+    }
+
+    /* Hero alternate contact (#10) */
+    .hero-alt-contact { font-size: 0.9rem; color: var(--grey); margin-top: 4px; }
+    .hero-alt-contact a { color: var(--blue); text-decoration: none; font-weight: 500; }
+    .hero-alt-contact a:hover { text-decoration: underline; }
+
+    /* Trust signal beside the form (#8) */
+    .contact-trust {
+      max-width: 700px; margin: 0 auto; display: flex; align-items: center;
+      flex-wrap: wrap; gap: var(--space-sm) var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    }
+    .contact-trust-stars { color: #FFB800; letter-spacing: 2px; }
+    .contact-trust strong { color: var(--white); }
+    .contact-trust span { font-size: 0.85rem; color: var(--grey-light); }
+    .contact-trust-quote { color: var(--grey); font-style: italic; flex: 1; min-width: 220px; }
+
+    /* Inline field validation (#7) */
+    .field-error { display: block; color: #EF4444; font-size: 0.75rem; margin-top: 4px; }
+    .form-group input.invalid, .form-group textarea.invalid { border-color: #EF4444; }
+    .form-group input.invalid:focus { box-shadow: 0 0 0 3px rgba(239,68,68,0.12); }
+
+    /* Risk-reversal line at the form (#6) */
+    .form-reassurance {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 0.8rem; color: var(--grey); font-family: var(--font-mono);
+      margin-top: var(--space-md); padding-top: var(--space-md); border-top: 1px solid var(--border);
+    }
+    .form-reassurance strong { color: var(--grey-light); font-weight: 400; }
+
+    /* Alternate contact channels (#5) */
+    .contact-alt {
+      max-width: 700px; margin: var(--space-md) auto 0;
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+      gap: var(--space-sm); text-align: center;
+    }
+    .contact-alt > span { color: var(--grey); font-size: 0.9rem; width: 100%; }
+    .contact-alt .btn-ghost { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer { background: var(--surface); border-top: 1px solid var(--border); padding: var(--space-lg) 0 var(--space-md); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: var(--space-md); }
+    .footer-brand p { color: var(--grey); font-size: 0.85rem; margin-top: 6px; }
+    .footer-links { display: flex; flex-direction: column; gap: 8px; }
+    .footer-links a { color: var(--grey); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--blue); }
+    .footer-legal p { color: var(--grey); font-size: 0.75rem; font-family: var(--font-mono); }
+    .footer-legal a { color: var(--grey); text-decoration: none; }
+    .footer-legal a:hover { color: var(--blue); }
+
+    /* ============================================================
+       SCROLL FADE-IN
+    ============================================================ */
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in, .fade-in.visible { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+      .scroll-hint, .badge { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="nav-logo">PARALLA<span>X</span></a>
+      <ul class="nav-links">
+        <li><a href="#why-us">Why Us</a></li>
+        <li><a href="#work">Our Work</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="btn-primary nav-cta" onclick="scrollToContact()">Get a Free Audit</button>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section id="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="container hero-content">
+      <div class="hero-text">
+        <p class="eyebrow">// Professional Services Web Agency</p>
+        <h1>Your Website Should Be Your <span class="text-blue">Best Salesperson</span></h1>
+        <p class="hero-subtitle">We build fast, conversion-focused websites that get professional services businesses found on Google, trusted on sight, and chosen over the competition.</p>
+        <div class="hero-ctas">
+          <button class="btn-primary" onclick="scrollToContact()">Get a Free Audit</button>
+          <button class="btn-ghost" onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'})">See Our Work</button>
+        </div>
+        <p class="hero-alt-contact">Prefer to talk first? <a href="https://cal.com/parallax-web" target="_blank" rel="noopener">Book a free 15-min call ↗</a> or <a href="mailto:hello@parallaxweb.co.uk">email us</a>.</p>
+        <div class="trust-strip">
+          <div class="trust-item"><span class="trust-number">47+</span><span class="trust-label">Sites Delivered</span></div>
+          <div class="trust-divider"></div>
+          <div class="trust-item"><span class="trust-number">5★</span><span class="trust-label">Google Rated</span></div>
+          <div class="trust-divider"></div>
+          <div class="trust-item"><span class="trust-number">14</span><span class="trust-label">Days to Launch</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <figure class="hero-dashboard">
+          <img src="assets/results-dashboard.png"
+               alt="Client results dashboard: monthly enquiries climbing, ranked #1 on Google, organic traffic up 340%"
+               width="640" height="360" loading="eager" decoding="async"
+               onerror="this.style.display='none'">
+          <div class="badge badge-1">↑ 340% more leads</div>
+          <div class="badge badge-2">🥇 Ranked #1 on Google</div>
+        </figure>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">↓</div>
+  </section>
+
+  <!-- ============================================================
+       TRUST BADGES
+  ============================================================ -->
+  <section class="trust-badges-section">
+    <div class="container">
+      <div class="trust-badges-inner">
+        <div class="trust-badge"><span class="trust-badge-icon">🏆</span><span>Google Partner</span></div>
+        <div class="trust-badge-sep"></div>
+        <div class="trust-badge"><span class="trust-badge-icon">⭐</span><span>5-Star Rated Agency</span></div>
+        <div class="trust-badge-sep"></div>
+        <div class="trust-badge"><span class="trust-badge-icon">⚡</span><span>Sites Live in 14 Days</span></div>
+        <div class="trust-badge-sep"></div>
+        <div class="trust-badge"><span class="trust-badge-icon">🔒</span><span>No Lock-In Contracts</span></div>
+        <div class="trust-badge-sep"></div>
+        <div class="trust-badge"><span class="trust-badge-icon">📈</span><span>SEO Built-In From Day One</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       WHY US
+  ============================================================ -->
+  <section id="why-us" class="section">
+    <div class="container">
+      <p class="eyebrow">// Why Choose Parallax</p>
+      <h2>We're Not Just Another Agency</h2>
+      <p class="section-subtitle">Most agencies charge a fortune, disappear after launch, and hand you a site that looks great but doesn't rank or convert. We do things differently.</p>
+
+      <div class="comparison-table-wrapper">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th class="feature-col">What You Get</th>
+              <th class="parallax-col"><span class="table-header-badge">Parallax</span></th>
+              <th>Typical Agency</th>
+              <th>Freelancer</th>
+              <th>DIY Builder</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Site live within 14 days</td><td class="highlight">✓</td><td class="cross">✗</td><td class="maybe">~</td><td class="cross">✗</td></tr>
+            <tr><td>SEO-optimised from day one</td><td class="highlight">✓</td><td class="maybe">~</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+            <tr><td>Conversion-focused design</td><td class="highlight">✓</td><td class="maybe">~</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+            <tr><td>Ongoing support included</td><td class="highlight">✓</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+            <tr><td>No long-term contracts</td><td class="highlight">✓</td><td class="cross">✗</td><td class="maybe">~</td><td class="tick">✓</td></tr>
+            <tr><td>Lead generation built in</td><td class="highlight">✓</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+            <tr><td>Google Business Profile setup</td><td class="highlight">✓</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+            <tr><td>Mobile-first development</td><td class="highlight">✓</td><td class="tick">✓</td><td class="maybe">~</td><td class="maybe">~</td></tr>
+            <tr><td>Fixed transparent pricing</td><td class="highlight">✓</td><td class="cross">✗</td><td class="maybe">~</td><td class="tick">✓</td></tr>
+            <tr><td>Dedicated account manager</td><td class="highlight">✓</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       OUR WORK
+  ============================================================ -->
+  <section id="work" class="section" style="background: var(--surface);">
+    <div class="container">
+      <p class="eyebrow">// Our Work</p>
+      <h2>Real Results for Real Tradespeople</h2>
+      <p class="section-subtitle">We don't just build websites. We build platforms that attract leads, build trust, and grow businesses.</p>
+
+      <div class="work-grid">
+
+        <!-- Case Study 1: Electrical -->
+        <div class="work-card" tabindex="0" role="button" aria-label="Swift Spark Electrical case study — activate to flip and see results" onclick="this.classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped');}">
+          <div class="work-card-inner">
+            <div class="work-card-front">
+              <div class="site-mini sm-electrical">
+                <div class="sm-e-logo"><span class="sm-e-mark">S</span> SWIFT SPARK</div>
+                <div class="sm-e-body">
+                  <span class="sm-badge">24/7 Emergency Call-Out</span>
+                  <h4 class="sm-title">Powering Bristol,<br>Safely.</h4>
+                  <p class="sm-sub">NICEIC-approved electricians for rewires, EV chargers &amp; fault finding.</p>
+                  <span class="sm-btn sm-e-cta">⚡ Get a Free Quote</span>
+                </div>
+                <div class="sm-e-foot"><span>★★★★★ 4.9 / 5</span><span>📞 0117 456 789</span></div>
+              </div>
+              <div class="work-card-info">
+                <span class="work-tag">Electrical</span>
+                <h3>Swift Spark Electrical</h3>
+                <p>swiftspark.co.uk</p>
+                <span class="work-flip-hint">Click to see results →</span>
+              </div>
+            </div>
+            <div class="work-card-back">
+              <span class="work-tag">Electrical</span>
+              <h3>Swift Spark Electrical</h3>
+              <blockquote>"Before Parallax, I was relying on word of mouth. Within 3 months of our new site going live, I had 22 inbound enquiries in a single month. The leads basically come to me now."</blockquote>
+              <cite>— Jamie Pearce, Director</cite>
+              <div class="results-grid">
+                <div class="result-item"><span class="result-number text-blue">+340%</span><span class="result-label">Organic Traffic</span></div>
+                <div class="result-item"><span class="result-number text-blue">22</span><span class="result-label">Leads / Month</span></div>
+                <div class="result-item"><span class="result-number text-blue">98</span><span class="result-label">Page Speed Score</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Case Study 2: Plumbing -->
+        <div class="work-card" tabindex="0" role="button" aria-label="FlowRight Plumbing Co. case study — activate to flip and see results" onclick="this.classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped');}">
+          <div class="work-card-inner">
+            <div class="work-card-front">
+              <div class="site-mini sm-plumbing">
+                <div class="sm-bar sm-p-bar">
+                  <span class="sm-logo"><span class="sm-p-mark">F</span> FlowRight</span>
+                  <span class="sm-call">Get a Quote</span>
+                </div>
+                <div class="sm-p-split">
+                  <div class="sm-p-text">
+                    <span class="sm-badge">✓ Gas Safe Registered</span>
+                    <h4 class="sm-title">Plumbing &amp;<br>Heating Experts</h4>
+                    <p class="sm-sub">Same-day repairs across Southampton. No call-out fee.</p>
+                    <span class="sm-btn primary">Book a Plumber</span>
+                  </div>
+                  <div class="sm-p-photo">💧</div>
+                </div>
+              </div>
+              <div class="work-card-info">
+                <span class="work-tag">Plumbing</span>
+                <h3>FlowRight Plumbing Co.</h3>
+                <p>flowrightplumbing.co.uk</p>
+                <span class="work-flip-hint">Click to see results →</span>
+              </div>
+            </div>
+            <div class="work-card-back">
+              <span class="work-tag">Plumbing</span>
+              <h3>FlowRight Plumbing Co.</h3>
+              <blockquote>"I couldn't believe the difference a proper website made. We went from barely showing up on Google to ranking first for 'plumber in Southampton'. The phone hasn't stopped."</blockquote>
+              <cite>— Marcus Webb, Owner</cite>
+              <div class="results-grid">
+                <div class="result-item"><span class="result-number text-blue">#1</span><span class="result-label">Google Ranking</span></div>
+                <div class="result-item"><span class="result-number text-blue">£18k</span><span class="result-label">Added Revenue</span></div>
+                <div class="result-item"><span class="result-number text-blue">4.9★</span><span class="result-label">Review Score</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Case Study 3: Roofing -->
+        <div class="work-card" tabindex="0" role="button" aria-label="Peak Roofing Solutions case study — activate to flip and see results" onclick="this.classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped');}">
+          <div class="work-card-inner">
+            <div class="work-card-front">
+              <div class="site-mini sm-roofing">
+                <div class="sm-bar sm-r-bar">
+                  <span class="sm-logo">🏠 Peak Roofing</span>
+                  <span class="sm-call">📞 Call Now</span>
+                </div>
+                <div class="sm-r-overlay">
+                  <span class="sm-badge">🛡 25-Year Guarantee</span>
+                  <h4 class="sm-title">Roofs Built to Last</h4>
+                  <p class="sm-sub">Repairs, new roofs &amp; emergency cover across Yorkshire.</p>
+                  <span class="sm-btn primary">Free Roof Survey →</span>
+                </div>
+              </div>
+              <div class="work-card-info">
+                <span class="work-tag">Roofing</span>
+                <h3>Peak Roofing Solutions</h3>
+                <p>peakroofing.co.uk</p>
+                <span class="work-flip-hint">Click to see results →</span>
+              </div>
+            </div>
+            <div class="work-card-back">
+              <span class="work-tag">Roofing</span>
+              <h3>Peak Roofing Solutions</h3>
+              <blockquote>"We used to spend money on leaflets that nobody looked at. Parallax built us a site that actually works. We're now getting enquiries for jobs worth £5,000+ that found us on Google."</blockquote>
+              <cite>— Steve Calloway, MD</cite>
+              <div class="results-grid">
+                <div class="result-item"><span class="result-number text-blue">£5k+</span><span class="result-label">Avg Job Value</span></div>
+                <div class="result-item"><span class="result-number text-blue">12</span><span class="result-label">Days to Launch</span></div>
+                <div class="result-item"><span class="result-number text-blue">0→1st</span><span class="result-label">Google Position</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TESTIMONIALS
+  ============================================================ -->
+  <section class="section testimonials-section">
+    <div class="container">
+      <p class="eyebrow">// What Our Clients Say</p>
+      <h2>Don't Take Our Word for It</h2>
+
+      <div class="testimonial-track-wrapper">
+        <button class="t-arrow left" id="t-prev" aria-label="Previous testimonial">‹</button>
+        <div class="testimonial-track" id="t-track">
+
+          <div class="testimonial-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>"Parallax completely transformed how we come across online. Our new site looks incredibly professional and we've had two commercial contracts come directly through it already."</p>
+            <div class="reviewer"><div class="reviewer-avatar">AP</div><div><strong>Angela Price</strong><span>AP Electrical Services, Bristol</span></div></div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>"I was sceptical about spending money on a new website, but the team at Parallax made the process painless. We were live in under two weeks and I've not looked back. Brilliant service."</p>
+            <div class="reviewer"><div class="reviewer-avatar">TC</div><div><strong>Tom Clarke</strong><span>Clarke's Drainage & Plumbing, Manchester</span></div></div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>"I ranked on the first page of Google within six weeks of my new site launching. That's never happened before. The difference in phone calls has been night and day."</p>
+            <div class="reviewer"><div class="reviewer-avatar">SH</div><div><strong>Sarah Holt</strong><span>Holt Roofing Ltd, Leeds</span></div></div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>"Worth every penny. Our old website was embarrassing. Now when customers Google us, they actually get in touch. The contact form alone has generated over £12,000 in new work this year."</p>
+            <div class="reviewer"><div class="reviewer-avatar">RB</div><div><strong>Ryan Blackwell</strong><span>Blackwell Building Services, Birmingham</span></div></div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>"The team actually listened to what I needed rather than pushing a template. The result is a site that feels like us — and it works. Enquiries are up 60% from this time last year."</p>
+            <div class="reviewer"><div class="reviewer-avatar">NF</div><div><strong>Natalie Ford</strong><span>Ford Solicitors, Edinburgh</span></div></div>
+          </div>
+
+        </div>
+        <button class="t-arrow right" id="t-next" aria-label="Next testimonial">›</button>
+      </div>
+
+      <div class="t-dots" id="t-dots">
+        <button class="t-dot active" aria-label="Go to testimonial 1"></button>
+        <button class="t-dot" aria-label="Go to testimonial 2"></button>
+        <button class="t-dot" aria-label="Go to testimonial 3"></button>
+        <button class="t-dot" aria-label="Go to testimonial 4"></button>
+        <button class="t-dot" aria-label="Go to testimonial 5"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROCESS
+  ============================================================ -->
+  <section id="process" class="section" style="background: var(--surface);">
+    <div class="container">
+      <p class="eyebrow">// How It Works</p>
+      <h2>From First Call to Live in 14 Days</h2>
+      <p class="section-subtitle">A lean four-step process that moves fast, wastes nothing, and gets your business online generating leads as quickly as possible.</p>
+
+      <div class="process-steps">
+
+        <div class="process-step">
+          <div class="step-connector"></div>
+          <div class="step-number">01</div>
+          <div class="step-icon" aria-hidden="true">🔍</div>
+          <h3>Identify</h3>
+          <p>We start by understanding your business, your target customers, and where your biggest online opportunities are. No templates. No assumptions. Just clarity.</p>
+          <ul class="step-details">
+            <li>Discovery call with your team</li>
+            <li>Competitor &amp; keyword analysis</li>
+            <li>Clear growth action plan</li>
+          </ul>
+        </div>
+
+        <div class="process-step">
+          <div class="step-connector"></div>
+          <div class="step-number">02</div>
+          <div class="step-icon" aria-hidden="true">🏗️</div>
+          <h3>Framework</h3>
+          <p>We design the structure of your site — layout, user journey, content hierarchy — so every page has a job to do and pushes visitors toward getting in touch with you.</p>
+          <ul class="step-details">
+            <li>Wireframe &amp; site architecture</li>
+            <li>Conversion journey mapped</li>
+            <li>Your approval before we build</li>
+          </ul>
+        </div>
+
+        <div class="process-step">
+          <div class="step-connector"></div>
+          <div class="step-number">03</div>
+          <div class="step-icon" aria-hidden="true">⚡</div>
+          <h3>Develop</h3>
+          <p>We build your site with SEO baked in from the first line of code — fast load times, structured data, on-page optimisation, and lead-capture tools that actually work.</p>
+          <ul class="step-details">
+            <li>Mobile-first, lightning fast</li>
+            <li>SEO &amp; local search optimised</li>
+            <li>Lead capture forms &amp; CTAs</li>
+          </ul>
+        </div>
+
+        <div class="process-step">
+          <div class="step-number">04</div>
+          <div class="step-icon" aria-hidden="true">🚀</div>
+          <h3>Deploy</h3>
+          <p>Launch day — your site goes live, Google is notified, and your business becomes visible to the people who are already searching for exactly what you offer.</p>
+          <ul class="step-details">
+            <li>Live in under 14 days</li>
+            <li>Google Search Console setup</li>
+            <li>Post-launch support included</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       VALUE HOOK
+  ============================================================ -->
+  <section class="value-hook-section">
+    <div class="container">
+      <div class="value-hook-inner">
+        <div>
+          <h3>Not sure if you're ready?</h3>
+          <p>We offer a free 30-minute audit of your current online presence — no commitment, no sales pressure. Just honest advice on where you're missing out.</p>
+        </div>
+        <button class="btn-primary" onclick="scrollToContact()">Claim Your Free Audit</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT FORM
+  ============================================================ -->
+  <section id="contact" class="section">
+    <div class="container">
+      <p class="eyebrow">// Get Started</p>
+      <h2>Let's Build Something That Works</h2>
+      <p class="section-subtitle">Tell us a bit about your business and we'll be in touch within one working day.</p>
+
+      <div class="contact-trust">
+        <span class="contact-trust-stars" aria-label="5 out of 5 stars">★★★★★</span>
+        <span><strong>5.0</strong> rated by 47+ businesses</span>
+        <span class="contact-trust-quote">"We were live in under two weeks and the leads come to us now." — Jamie P.</span>
+      </div>
+
+      <div class="form-wizard">
+
+        <div class="step-indicator">
+          <div class="step-pip active" data-step="1"><span>1</span><label>Your Industry</label></div>
+          <div class="step-pip-line"></div>
+          <div class="step-pip" data-step="2"><span>2</span><label>Your Team</label></div>
+          <div class="step-pip-line"></div>
+          <div class="step-pip" data-step="3"><span>3</span><label>Your Details</label></div>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="form-step active" id="step-1">
+          <h3>What industry are you in?</h3>
+          <p class="step-subtitle">We specialise in professional services — select the closest match.</p>
+          <div class="industry-grid">
+            <button class="industry-btn" data-value="electrical">⚡ Electrical</button>
+            <button class="industry-btn" data-value="plumbing">🔧 Plumbing &amp; Heating</button>
+            <button class="industry-btn" data-value="roofing">🏠 Roofing</button>
+            <button class="industry-btn" data-value="building">🏗️ Building &amp; Construction</button>
+            <button class="industry-btn" data-value="landscaping">🌿 Landscaping &amp; Gardening</button>
+            <button class="industry-btn" data-value="cleaning">🧹 Cleaning Services</button>
+            <button class="industry-btn" data-value="legal">⚖️ Legal &amp; Solicitors</button>
+            <button class="industry-btn" data-value="accounting">📊 Accounting &amp; Finance</button>
+            <button class="industry-btn" data-value="health">🏥 Healthcare &amp; Therapy</button>
+            <button class="industry-btn" data-value="other">🔹 Other</button>
+          </div>
+          <p class="form-error hidden" id="error-1">Please select your industry to continue.</p>
+          <div class="form-nav">
+            <span></span>
+            <button class="btn-primary" onclick="nextStep(1)">Next Step →</button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="form-step" id="step-2">
+          <h3>How many people work in your business?</h3>
+          <p class="step-subtitle">This helps us recommend the right package for your needs.</p>
+          <div class="team-size-grid">
+            <button class="size-btn" data-value="1">Just me<span>Solo trader</span></button>
+            <button class="size-btn" data-value="2-5">2–5<span>Small team</span></button>
+            <button class="size-btn" data-value="6-15">6–15<span>Growing team</span></button>
+            <button class="size-btn" data-value="16-50">16–50<span>Established</span></button>
+            <button class="size-btn" data-value="50+">50+<span>Large operation</span></button>
+          </div>
+          <p class="form-error hidden" id="error-2">Please select your team size to continue.</p>
+          <div class="form-nav">
+            <button class="btn-ghost" onclick="prevStep(2)">← Back</button>
+            <button class="btn-primary" onclick="nextStep(2)">Next Step →</button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="form-step" id="step-3">
+          <h3>Almost there — how should we reach you?</h3>
+          <p class="step-subtitle">We'll get back to you within one working day.</p>
+          <div class="form-fields">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="f-name">Full Name *</label>
+                <input type="text" id="f-name" placeholder="Jane Smith" autocomplete="name" aria-describedby="err-name">
+                <span class="field-error" id="err-name" aria-live="polite"></span>
+              </div>
+              <div class="form-group">
+                <label for="f-phone">Phone Number <span style="color:var(--grey)">(optional)</span></label>
+                <input type="tel" id="f-phone" placeholder="07700 900000" autocomplete="tel" aria-describedby="err-phone">
+                <span class="field-error" id="err-phone" aria-live="polite"></span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="f-email">Email Address *</label>
+              <input type="email" id="f-email" placeholder="jane@yourcompany.co.uk" autocomplete="email" aria-describedby="err-email">
+              <span class="field-error" id="err-email" aria-live="polite"></span>
+            </div>
+            <div class="form-group">
+              <label for="f-message">Anything else we should know? (optional)</label>
+              <textarea id="f-message" rows="4" placeholder="Tell us about your current situation, what's not working, or what you're hoping to achieve..."></textarea>
+            </div>
+          </div>
+          <p class="form-reassurance"><span aria-hidden="true">🔒</span> <strong>Free audit · No obligation · We reply within one working day.</strong></p>
+          <div class="form-nav">
+            <button class="btn-ghost" onclick="prevStep(3)">← Back</button>
+            <button class="btn-primary" onclick="submitForm()">Send My Enquiry 🚀</button>
+          </div>
+        </div>
+
+        <!-- Success -->
+        <div class="form-step" id="step-success">
+          <div class="success-screen">
+            <div class="success-icon" aria-hidden="true">✓</div>
+            <h3>You're all set!</h3>
+            <p id="success-text">Thanks for getting in touch. One of our team will review your details and be in touch within one working day.</p>
+            <p class="success-meta" id="success-summary"></p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="contact-alt">
+        <span>Prefer not to fill in a form?</span>
+        <a class="btn-ghost" href="https://cal.com/parallax-web" target="_blank" rel="noopener">📅 Book a 15-min call</a>
+        <a class="btn-ghost" href="mailto:hello@parallaxweb.co.uk">✉️ Email us directly</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="nav-logo">PARALLA<span class="text-blue">X</span></span>
+        <p>Websites that work as hard as you do.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#why-us">Why Us</a>
+        <a href="#work">Our Work</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="footer-legal">
+        <p>© 2026 Parallax Web Agency. All rights reserved.</p>
+        <p><a href="#">Privacy Policy</a> · <a href="#">Terms</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       SCRIPTS
+  ============================================================ -->
+  <script>
+    /* ---------- Navbar scroll + mobile menu ---------- */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 80);
+    });
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    hamburger.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      hamburger.setAttribute('aria-label', 'Open menu');
+    }));
+
+    function scrollToContact() {
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* ---------- Hero canvas particle network ---------- */
+    const canvas = document.getElementById('hero-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    const PARTICLE_COUNT = 80;
+    const MAX_DIST = 140;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function resize() {
+      canvas.width  = canvas.offsetWidth  || window.innerWidth;
+      canvas.height = canvas.offsetHeight || window.innerHeight;
+    }
+    function initParticles() {
+      particles = Array.from({ length: PARTICLE_COUNT }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.4,
+        r: Math.random() * 2 + 1
+      }));
+    }
+    function drawFrame() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > canvas.width)  p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(0,102,255,0.5)';
+        ctx.fill();
+      });
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx*dx + dy*dy);
+          if (dist < MAX_DIST) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(0,102,255,${0.15 * (1 - dist/MAX_DIST)})`;
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(drawFrame);
+    }
+    function drawStatic() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(0,102,255,0.4)';
+        ctx.fill();
+      });
+    }
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        resize(); initParticles();
+        if (prefersReducedMotion) drawStatic();
+      }, 150);
+    });
+    resize(); initParticles();
+    if (prefersReducedMotion) { drawStatic(); } else { drawFrame(); }
+
+    /* ---------- Testimonials carousel ---------- */
+    const track  = document.getElementById('t-track');
+    const dots   = document.querySelectorAll('.t-dot');
+    const cards  = document.querySelectorAll('.testimonial-card');
+    let current  = 0;
+
+    function goTo(n) {
+      current = (n + cards.length) % cards.length;
+      const style = getComputedStyle(track);
+      const gap = parseFloat(style.gap) || 32;
+      const cardW = cards[0].offsetWidth + gap;
+      track.style.transform = `translateX(-${current * cardW}px)`;
+      dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    }
+    document.getElementById('t-prev').addEventListener('click', () => goTo(current - 1));
+    document.getElementById('t-next').addEventListener('click', () => goTo(current + 1));
+    dots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
+    window.addEventListener('resize', () => goTo(current));
+
+    let autoAdvance = setInterval(() => goTo(current + 1), 5000);
+    const tWrapper = document.querySelector('.testimonial-track-wrapper');
+    tWrapper.addEventListener('mouseenter', () => clearInterval(autoAdvance));
+    tWrapper.addEventListener('mouseleave', () => { autoAdvance = setInterval(() => goTo(current + 1), 5000); });
+
+    /* ---------- Contact form wizard ---------- */
+    const formData = { industry: '', teamSize: '' };
+    let currentStep = 1;
+
+    document.querySelectorAll('.industry-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.industry-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        formData.industry = btn.dataset.value;
+        document.getElementById('error-1').classList.add('hidden');
+      });
+    });
+    document.querySelectorAll('.size-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        formData.teamSize = btn.dataset.value;
+        document.getElementById('error-2').classList.add('hidden');
+      });
+    });
+
+    function nextStep(from) {
+      if (from === 1 && !formData.industry) { document.getElementById('error-1').classList.remove('hidden'); return; }
+      if (from === 2 && !formData.teamSize) { document.getElementById('error-2').classList.remove('hidden'); return; }
+      document.getElementById('step-' + from).classList.remove('active');
+      document.getElementById('step-' + (from + 1)).classList.add('active');
+      updateStepPips(from + 1);
+      currentStep = from + 1;
+      if (from + 1 === 3) setTimeout(() => document.getElementById('f-name').focus(), 60);
+    }
+    function prevStep(from) {
+      document.getElementById('step-' + from).classList.remove('active');
+      document.getElementById('step-' + (from - 1)).classList.add('active');
+      updateStepPips(from - 1);
+      currentStep = from - 1;
+    }
+    function updateStepPips(active) {
+      document.querySelectorAll('.step-pip').forEach((pip, i) => {
+        const n = i + 1;
+        pip.classList.toggle('active', n === active);
+        pip.classList.toggle('done',   n < active);
+        pip.querySelector('span').textContent = n < active ? '✓' : n;
+      });
+      document.querySelectorAll('.step-pip-line').forEach((line, i) => {
+        line.classList.toggle('active', i + 1 < active);
+      });
+    }
+
+    /* ---------- Inline field validation (#7) ---------- */
+    function validateField(id) {
+      const input = document.getElementById(id);
+      const errEl = document.getElementById('err-' + id.slice(2));
+      const val = input.value.trim();
+      let msg = '';
+      if (id === 'f-name' && !val) msg = 'Please enter your name.';
+      if (id === 'f-email') {
+        if (!val) msg = 'Please enter your email address.';
+        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) msg = "That doesn't look like a valid email.";
+      }
+      if (id === 'f-phone' && val && val.replace(/[^0-9]/g, '').length < 7) {
+        msg = 'Enter a valid number, or leave it blank.';
+      }
+      input.classList.toggle('invalid', !!msg);
+      if (errEl) errEl.textContent = msg;
+      return !msg;
+    }
+    ['f-name', 'f-phone', 'f-email'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('blur', () => validateField(id));
+      el.addEventListener('input', () => { if (el.classList.contains('invalid')) validateField(id); });
+    });
+
+    function submitForm() {
+      const okName  = validateField('f-name');
+      const okPhone = validateField('f-phone');   // optional — only fails if filled in wrong
+      const okEmail = validateField('f-email');
+      if (!okName || !okPhone || !okEmail) {
+        const firstBad = ['f-name', 'f-phone', 'f-email'].find(id => document.getElementById(id).classList.contains('invalid'));
+        if (firstBad) document.getElementById(firstBad).focus();
+        return;
+      }
+      const name  = document.getElementById('f-name').value.trim();
+      const phone = document.getElementById('f-phone').value.trim();
+      const email = document.getElementById('f-email').value.trim();
+
+      /* ---------------------------------------------------------
+         TODO: wire up real submission here (Formspree / EmailJS).
+         When wired, also fire a confirmation email to the visitor (#9).
+         Payload available:
+           { name, phone, email,
+             industry: formData.industry,
+             teamSize: formData.teamSize,
+             message: document.getElementById('f-message').value }
+      --------------------------------------------------------- */
+
+      document.getElementById('step-3').classList.remove('active');
+      const success = document.getElementById('step-success');
+      success.classList.add('active');
+      updateStepPips(4);
+      document.getElementById('success-text').textContent =
+        'Thanks, ' + name + '! Your enquiry is in. One of our team will review your details and get back to you within one working day at ' + email + '.';
+      document.getElementById('success-summary').textContent =
+        formData.industry + ' · ' + formData.teamSize + ' employees';
+      // Scroll the confirmation into view — important on mobile (#9)
+      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    /* ---------- Scroll fade-in ---------- */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.section, .work-card, .testimonial-card, .process-step').forEach(el => {
+      el.classList.add('fade-in');
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
